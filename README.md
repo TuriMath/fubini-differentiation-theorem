@@ -1,27 +1,22 @@
-# <Theorem name>
+# Fubini's theorem on differentiation
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+Let `I ⊆ ℝ` be an interval and `fₖ : I → ℝ` increasing functions such that `s(x) = ∑ₖ fₖ(x)` exists for all `x ∈ I`. Then for almost every `x ∈ I` all the `fₖ` and `s` are differentiable at `x`, and `s′(x) = ∑ₖ fₖ′(x)`.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Fubini's theorem on differentiation", after F. Jones, *Lebesgue Integration on Euclidean Space* (2001), pp. 527–529; G. Fubini (1915).
+**Status:** verified, Tier 3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/FubiniDifferentiation/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+`A` was proved directly. The core is on a compact `[a,b]`: the tails `rₙ = s − ∑_{k<n} fₖ` are monotone. At almost every interior `x`, the partial sums of `fₖ′` are bounded by `s′`, and the defect `L = s′ − ∑ fₖ′` satisfies `0 ≤ L ≤ rₙ′` a.e. Mathlib's integral bound for monotone derivatives gives `∫L ≤ rₙ(b) − rₙ(a) → 0`, so `L = 0` a.e. A general interval follows by a countable cover with rational endpoints.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
+Main Mathlib lemmas: `MonotoneOn.ae_differentiableWithinAt_of_mem`, `MonotoneOn.intervalIntegrable_deriv`, `MonotoneOn.intervalIntegral_deriv_mem_uIcc`, `HasDerivWithinAt.nonneg_of_monotoneOn`, `aemeasurable_of_tendsto_metrizable_ae`, `integral_eq_zero_iff_of_nonneg_ae`, `summable_of_sum_range_le`, `hasSum_le`.
 
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +24,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
