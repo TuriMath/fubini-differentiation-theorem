@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+3ee732f90916359c515abcfc5162b0864e03b79a377a449e2330d9b4ec294937  Theorems/FubiniDifferentiation/A.lean
+0a628893302ca6022c8dac750bc73ed67044a950ff693125d3eff1e5cd78fdc2  Theorems/FubiniDifferentiation/B.lean
+13d0f734c3f3f6adf50b6a524d828a7ec45fbb52e7e317f3c2afce1f378d0102  Theorems/FubiniDifferentiation/Equiv.lean
