@@ -2,3 +2,4 @@
 import Theorems.FubiniDifferentiation.B
 import Theorems.FubiniDifferentiation.A
 import Theorems.FubiniDifferentiation.Equiv
+import Theorems.FubiniDifferentiation.Proof

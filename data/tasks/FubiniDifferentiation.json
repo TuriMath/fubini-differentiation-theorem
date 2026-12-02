@@ -1,0 +1,14 @@
+{
+  "slug": "FubiniDifferentiation",
+  "issue": "TuriMath/fubini-differentiation-theorem#1",
+  "tier": 3,
+  "source": "Wikipedia, Fubini's theorem on differentiation (after F. Jones, Lebesgue Integration on Euclidean Space, pp. 527-529; G. Fubini 1915)",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["MonotoneOn.ae_differentiableWithinAt_of_mem", "MonotoneOn.intervalIntegrable_deriv", "MonotoneOn.intervalIntegral_deriv_mem_uIcc", "HasDerivWithinAt.nonneg_of_monotoneOn", "Convex.addHaar_frontier", "aemeasurable_of_tendsto_metrizable_ae", "integral_eq_zero_iff_of_nonneg_ae", "summable_of_sum_range_le", "hasSum_nat_add_iff'", "hasSum_le"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Proved A directly (Equiv is A<->B, unused). Core on [a,b]: tails r_n = S - sum_{k<n} g_k are monotone; at a.e. interior x partial sums of f_k' are bounded by S', defect L = S' - sum f_k' satisfies 0 <= L <= r_n' a.e., and integral L <= r_n(b)-r_n(a) -> 0 via Mathlib's integral bound for monotone derivatives, so L = 0 a.e. General interval by countable cover with rational endpoints. Went through first try after structuring; only name-ambiguity (Set vs Finset) fixes."
+}
